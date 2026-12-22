@@ -1,0 +1,176 @@
+@import 'tailwindcss';
+
+/* Design tokens (docs §10); plain CSS variables so the mobile app can share them. */
+:root {
+  --bg: #0f0b2e;
+  --surface: #1b1646;
+  --surface-2: #262057;
+  --line: #3a3275;
+  --primary: #8b5cf6;
+  --primary-strong: #7440ea; /* white text on this reaches 5:1 */
+  --accent: #ff3d81;
+  --cyan: #22d3ee;
+  --success: #a3e635;
+  --danger: #ff4d4d;
+  --warning: #facc15;
+  --text: #f5f3ff;
+  --muted: #b9b2de;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-line: var(--line);
+  --color-primary: var(--primary);
+  --color-primary-strong: var(--primary-strong);
+  --color-accent: var(--accent);
+  --color-cyan: var(--cyan);
+  --color-success: var(--success);
+  --color-danger: var(--danger);
+  --color-warning: var(--warning);
+  --color-text: var(--text);
+  --color-muted: var(--muted);
+  --font-sans: 'Inter Variable', system-ui, sans-serif;
+  --font-display: 'Space Grotesk Variable', 'Inter Variable', sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    background: var(--bg);
+  }
+  body {
+    min-height: 100dvh;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-sans);
+    -webkit-tap-highlight-color: transparent;
+  }
+  /* Show code as typed: no => or != ligatures. */
+  code {
+    font-variant-ligatures: none;
+  }
+  h1,
+  h2 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 3px solid var(--cyan);
+    outline-offset: 3px;
+  }
+  [tabindex='-1']:focus-visible {
+    outline: none;
+  }
+}
+
+@layer components {
+  .btn {
+    display: inline-flex;
+    min-height: 56px;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    padding: 0 24px;
+    font-family: var(--font-display);
+    font-size: 1.125rem;
+    font-weight: 700;
+    transition:
+      background-color 120ms,
+      transform 120ms;
+  }
+  .btn:active:not(:disabled) {
+    transform: translateY(2px);
+  }
+  .btn:disabled {
+    opacity: 0.6;
+  }
+  .btn-primary {
+    background: var(--primary-strong);
+    color: #fff;
+  }
+  .btn-primary:hover:not(:disabled) {
+    background: #8250f0;
+  }
+  .btn-quiet {
+    border: 2px solid var(--line);
+    color: var(--text);
+  }
+  .btn-quiet:hover:not(:disabled) {
+    background: var(--surface);
+  }
+  .link {
+    color: var(--cyan);
+    font-weight: 600;
+    text-underline-offset: 4px;
+  }
+  .link:hover {
+    text-decoration: underline;
+  }
+}
+
+/* Between questions: short, because the server's clock is already running. */
+.slide-leave-active {
+  transition:
+    transform 80ms ease-in,
+    opacity 80ms;
+}
+.slide-enter-active {
+  transition:
+    transform 200ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    opacity 120ms;
+}
+.slide-leave-to {
+  opacity: 0;
+  transform: translateX(-24px);
+}
+.slide-enter-from {
+  opacity: 0;
+  transform: translateX(40px);
+}
+
+@keyframes shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-5px);
+  }
+  75% {
+    transform: translateX(5px);
+  }
+}
+@keyframes jitter {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(2px);
+  }
+}
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: scale(1.5);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+  }
+}

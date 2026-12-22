@@ -1,0 +1,17 @@
+# DigitalOcean App Platform spec. Set the domain in VITE_API_URL first; steps: docs/DEPLOY.md in rapidquiz-backend.
+name: rapidquiz-frontend
+region: fra
+static_sites:
+  - name: web
+    github:
+      repo: hasanberatozturk/rapidquiz-frontend
+      branch: main
+      deploy_on_push: true
+    build_command: npm ci && npm run build
+    output_dir: dist
+    # Vue Router addresses such as /game/.../q/3 are served by index.html.
+    catchall_document: index.html
+    envs:
+      - key: VITE_API_URL
+        scope: BUILD_TIME
+        value: https://api.rapidquiz.app/api/v1
