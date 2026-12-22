@@ -1,6 +1,10 @@
-# DigitalOcean App Platform spec. Set the domain in VITE_API_URL first; steps: docs/DEPLOY.md in rapidquiz-backend.
+# DigitalOcean App Platform spec; steps: docs/DEPLOY.md in rapidquiz-backend.
 name: rapidquiz-frontend
 region: fra
+domains:
+  - domain: quiz.hasanberatozturk.com
+    type: PRIMARY
+    zone: hasanberatozturk.com
 static_sites:
   - name: web
     github:
@@ -14,4 +18,4 @@ static_sites:
     envs:
       - key: VITE_API_URL
         scope: BUILD_TIME
-        value: https://api.rapidquiz.app/api/v1
+        value: https://quiz-api.hasanberatozturk.com/api/v1
